@@ -70,6 +70,27 @@ st.info(
     "bersama Windows Task Scheduler / cron."
 )
 
+# TEST GOOGLE SHEETS CONNECTION
+if st.button("Test Google Sheets Connection"):
+    try:
+        creds = get_credentials()
+        gc = gspread.authorize(creds)
+
+        sh = gc.open_by_key(GOOGLE_SHEET_ID)
+
+        st.success("Koneksi Google Sheets BERHASIL!")
+
+        st.write("Nama Spreadsheet:", sh.title)
+
+        worksheets = sh.worksheets()
+
+        st.write("Daftar Worksheet:")
+        for ws in worksheets:
+            st.write("- " + ws.title)
+
+    except Exception as e:
+        st.error(f"Koneksi gagal: {e}")
+
 uploaded_file = st.file_uploader("Pilih file Excel (.xlsx)", type=["xlsx"])
 if uploaded_file:
     try:
